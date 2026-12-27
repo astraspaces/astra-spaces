@@ -33,10 +33,25 @@ async function getToken(): Promise<string> {
   }).finally(() => setTimeout(() => box.remove(), 500));
 }
 
+// ?utm_source=instagram wins; otherwise the referring website; otherwise "direct"
+function findSource() {
+  if (typeof window === "undefined") return "direct";
+  const tag = new URLSearchParams(window.location.search).get("utm_source");
+  const ref = document.referrer ? new URL(document.referrer).hostname : "";
+  const found = tag || (ref && ref !== window.location.hostname ? ref : "");
+  try {
+    if (found) sessionStorage.setItem("source", found);
+    return (found || sessionStorage.getItem("source") || "direct").slice(0, 100);
+  } catch {
+    return (found || "direct").slice(0, 100);
+  }
+}
+const source = findSource();
+
 export async function sendLead(client: SupabaseClient, lead: Record<string, unknown>) {
   try {
     const token = await getToken();
-    const { error } = await client.functions.invoke("submit-lead", { body: { token, lead } });
+    const { error } = await client.functions.invoke("submit-lead", { body: { token, lead: { ...lead, source } } });
     return { error };
   } catch (e) {
     return { error: e as Error };

@@ -1,3 +1,4 @@
+import { LeadCrm } from "@/components/LeadCrm";
 import { EnableNotifications } from "@/components/EnableNotifications";
 import { AdminShell } from "@/components/AdminShell";
 import { useEffect, useState, type FormEvent } from "react";
@@ -157,6 +158,7 @@ function AdminPage() {
     ))}
 </dl>
             {l.notes && <p className="mt-2">{l.notes}</p>}
+            <LeadCrm lead={l} all={leads} />
           </li>
         ))}
       </ul>
