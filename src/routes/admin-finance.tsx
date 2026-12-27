@@ -29,6 +29,7 @@ const FIELDS: Record<Table, Field[]> = {
   ],
 };
 const sum = (rows: Row[], key: string) => rows.reduce((total, r) => total + (r[key] ?? 0), 0);
+const money = (n: number) => (n < 0 ? "−" : "") + formatNaira(Math.abs(n));
 
 function FinancePage() {
   const [allowed, setAllowed] = useState(false);
@@ -102,11 +103,11 @@ function FinancePage() {
     <AdminShell title="Finance">
       <label>Month <input type="month" value={month} onChange={(e) => setMonth(e.target.value)} className="rounded-md border border-input bg-card px-3 py-2" /></label>
       {message && <p role="alert" className="mt-3">{message}</p>}
-      <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-5">
+            <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-5">
         {cards.map(([title, value]) => (
-          <div key={title} className="border border-border border-t-4 border-t-gold bg-card p-4">
-            <p className="text-xs text-muted-foreground">{title}</p>
-            <p className="mt-1 text-xl font-semibold">{formatNaira(value)}</p>
+          <div key={title} className={`rounded-xl border p-4 ${title === "Net profit" ? "col-span-2 border-deep bg-deep text-deep-foreground lg:col-span-1" : "border-border bg-card"}`}>
+            <p className="text-2xl font-semibold">{money(value)}</p>
+            <p className="text-xs">{title}</p>
           </div>
         ))}
       </div>
@@ -132,34 +133,40 @@ function FinancePage() {
         </form>
       )}
 
-      {(["bookings", "expenses"] as const).map((table) => (
-        <div key={table} className="mt-8">
-          <h2 className="text-lg font-semibold capitalize">{table}</h2>
-          <ul className="mt-3 grid gap-2">
-            {(table === "bookings" ? bookings : expenses).map((r) => (
-              <li key={r.id} className="flex flex-wrap justify-between gap-3 border border-border bg-card p-3">
-                <div>
-                  <p className="font-semibold">{table === "bookings" ? `${r["guest"]} · ${r["property"]}` : r["category"]}</p>
-                  <p>Date: {r.date}</p>
-                  {table === "bookings" ? (
-                    <>
-                      <p>Guest paid: {formatNaira(r["paid"])}</p>
-                      <p>Supplier balance: {formatNaira(r["supplier_cost"] - r["supplier_paid"])}</p>
-                    </>
-                  ) : (
-                    <p>Amount: {formatNaira(r["amount"])}</p>
-                  )}
-                  {r["note"] && <p>{r["note"]}</p>}
-                </div>
-                <div className="flex gap-3">
-                  <button className="underline" onClick={() => setForm({ table, row: r })}>Edit</button>
-                  <button className="underline" onClick={() => void remove(table, r.id)}>Delete</button>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+            {(["bookings", "expenses"] as const).map((table) => {
+        const list = table === "bookings" ? bookings : expenses;
+        return (
+          <div key={table} className="mt-8">
+            <h2 className="text-lg font-semibold capitalize">{table}</h2>
+            {list.length === 0 && <p className="mt-2 text-muted-foreground">No {table} recorded this month.</p>}
+            <ul className="mt-3 grid gap-3">
+              {list.map((r) => {
+                const owed = (r["supplier_cost"] ?? 0) - (r["supplier_paid"] ?? 0);
+                return (
+                  <li key={r.id} className="rounded-xl border border-border bg-card p-4 transition-shadow hover:shadow-lg">
+                    <div className="flex justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="font-semibold">{table === "bookings" ? r["guest"] : r["category"]}</p>
+                        <p className="text-muted-foreground">{table === "bookings" ? `${r["property"]}, ` : ""}{r.date}</p>
+                      </div>
+                      <p className="text-lg font-semibold">{money(table === "bookings" ? r["paid"] : r["amount"])}</p>
+                    </div>
+                    {table === "bookings" && (owed < 0
+                      ? <p className="mt-2 rounded-md bg-orange-100 p-2 text-orange-900">Paid to supplier is {money(-owed)} more than what is owed. Tap Edit and check both amounts.</p>
+                      : <p className="mt-2">Still to pay supplier: {money(owed)}</p>)}
+                    {r["note"] && <p className="mt-1">{r["note"]}</p>}
+                    <div className="mt-3 flex gap-4">
+                      <button className="underline" onClick={() => setForm({ table, row: r })}>Edit</button>
+                      <button className="underline" onClick={() => void remove(table, r.id)}>Delete</button>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        );
+      })}
+
     </AdminShell>
   );
 }

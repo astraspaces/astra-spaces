@@ -34,6 +34,21 @@ function PropertiesPage() {
   const [editing, setEditing] = useState<Row | "new" | null>(null);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [view, setView] = useState("grid");
+
+  useEffect(() => {
+    try { setView(localStorage.getItem("property-view") ?? "grid"); } catch {}
+  }, []);
+
+  const editingId = editing === "new" ? "new" : editing?.id;
+  useEffect(() => {
+    if (editingId) document.getElementById("property-form")?.scrollIntoView({ behavior: "smooth" });
+  }, [editingId]);
+
+  function chooseView(next: string) {
+    setView(next);
+    try { localStorage.setItem("property-view", next); } catch {}
+  }
 
   async function load() {
     if (!supabase) return;
@@ -133,34 +148,41 @@ function PropertiesPage() {
 
   return (
     <AdminShell title="Properties">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-muted-foreground">{rows.length} in total</p>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3">
+          <div className="flex rounded-full border border-border bg-card p-1">
+            {["grid", "list"].map((v) => (
+              <button key={v} aria-pressed={view === v} onClick={() => chooseView(v)}
+                className={`rounded-full px-4 py-1.5 font-semibold capitalize transition-colors ${view === v ? "bg-deep text-deep-foreground" : ""}`}>{v}</button>
+            ))}
+          </div>
           <Button variant="gold" onClick={() => { setEditing("new"); setMessage(""); }}>Add property</Button>
         </div>
       </div>
       {message && <p role="alert" className="mt-4">{message}</p>}
+      {rows.length === 0 && <p className="mt-8 text-muted-foreground">No properties yet. Tap Add property to create one.</p>}
 
-      <ul className="mt-6 grid gap-3">
+      <ul className={`mt-5 grid gap-4 ${view === "grid" ? "sm:grid-cols-2 lg:grid-cols-3" : ""}`}>
         {rows.map((r) => (
-          <li key={r.id} className="flex flex-wrap items-center justify-between gap-3 border border-border bg-card p-4">
-            <span className="flex items-center gap-4">
-              <img src={r.property_images[0] ? photoUrl(r.property_images[0].path) : "/placeholder.svg"} alt="" className="h-16 w-24 object-cover" />
-              <span>
-                <span className="block text-base font-semibold">{r.name}</span>
-                <span className={r.published ? "bg-gold px-2 text-xs" : "bg-secondary px-2 text-xs"}>{r.published ? "Published" : "Hidden"}</span>
-              </span>
-            </span>
-            <span className="flex gap-2">
+          <li key={r.id} className={`flex overflow-hidden rounded-xl border border-border bg-card transition-shadow hover:shadow-lg ${view === "grid" ? "flex-col" : "flex-wrap items-center gap-3 p-3"}`}>
+            <img src={r.property_images[0] ? photoUrl(r.property_images[0].path) : "/placeholder.svg"} alt=""
+              className={view === "grid" ? "aspect-4/3 w-full object-cover" : "h-16 w-20 rounded-md object-cover"} />
+            <div className={`min-w-0 flex-1 ${view === "grid" ? "p-4" : ""}`}>
+              <p className="truncate text-base font-semibold">{r.name}</p>
+              <p className="capitalize text-muted-foreground">{r["location"]}, ₦{Number(r["nightly_rate"]).toLocaleString("en-NG")} a night</p>
+              <span className={`mt-1 inline-block rounded-full px-3 py-0.5 text-xs font-semibold ${r.published ? "bg-gold text-deep" : "bg-secondary"}`}>{r.published ? "Published" : "Hidden"}</span>
+            </div>
+            <div className={`flex gap-2 ${view === "grid" ? "px-4 pb-4" : ""}`}>
               <Button variant="outline" onClick={() => { setEditing(r); setMessage(""); }}>Edit</Button>
               <Button variant="outline" onClick={() => void togglePublish(r)}>{r.published ? "Unpublish" : "Publish"}</Button>
-            </span>
+            </div>
           </li>
         ))}
       </ul>
 
       {editing && (
-        <div className="mt-10 max-w-2xl">
+        <div id="property-form" className="mt-10 max-w-2xl scroll-mt-24 rounded-xl border border-border bg-card p-4">
           <h2 className="text-xl font-semibold">{cur ? `Edit ${cur.name}` : "New property"}</h2>
 
           {cur && (
