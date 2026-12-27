@@ -1,3 +1,4 @@
+import { BookingConfirmation } from "@/components/BookingConfirmation";
 import { LeadCrm } from "@/components/LeadCrm";
 import { EnableNotifications } from "@/components/EnableNotifications";
 import { AdminShell } from "@/components/AdminShell";
@@ -159,6 +160,7 @@ function AdminPage() {
 </dl>
             {l.notes && <p className="mt-2">{l.notes}</p>}
             <LeadCrm lead={l} all={leads} />
+            {l.status === "Booking confirmed" && <BookingConfirmation lead={l} />}
           </li>
         ))}
       </ul>
