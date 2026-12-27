@@ -19,7 +19,7 @@ type Lead = {
 };
 
 export const Route = createFileRoute("/admin")({
-  head: () => ({ meta: [{ title: "Admin | Astra Spaces" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Admin | Astra Spaces" }, { name: "robots", content: "noindex" }], links: [{ rel: "manifest", href: "/admin.webmanifest" }, { rel: "apple-touch-icon", href: "/apple-touch-icon.png" }] }),
   component: AdminPage,
 });
 
@@ -46,6 +46,7 @@ function AdminPage() {
 
   useEffect(() => {
     void load();
+    void navigator.serviceWorker?.register("/admin-sw.js", { scope: "/admin" });
   }, []);
 
   async function signIn(ev: FormEvent<HTMLFormElement>) {
@@ -133,8 +134,7 @@ function AdminPage() {
                 ))}
               </select>
             </div>
-            <p className="mt-3 text-muted-foreground">
-              <dl className="mt-3 grid gap-1">
+            <dl className="mt-3 grid gap-1">
   {[
     ["Type", l.kind],
     ["Received", new Date(l.created_at).toLocaleString("en-NG")],
@@ -154,7 +154,6 @@ function AdminPage() {
       </div>
     ))}
 </dl>
-            </p>
             {l.notes && <p className="mt-2">{l.notes}</p>}
           </li>
         ))}
