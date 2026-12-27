@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -90,6 +90,7 @@ function AdminPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">Enquiries ({leads.length})</h1>
         <div className="flex gap-3">
+          <Button asChild variant="gold"><Link to="/admin-properties">Properties</Link></Button>
           <Button variant="outline" onClick={() => void load()}>Refresh</Button>
           <Button variant="outline" onClick={() => void signOut()}>Sign out</Button>
         </div>
