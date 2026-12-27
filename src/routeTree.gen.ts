@@ -12,8 +12,11 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ConciergeRouteImport } from './routes/concierge'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as LocationsIndexRouteImport } from './routes/locations.index'
 import { Route as LocationsLocationRouteImport } from './routes/locations.$location'
 import { Route as SpacesIndexRouteImport } from './routes/spaces.index'
@@ -34,6 +37,11 @@ const ConciergeRoute = ConciergeRouteImport.update({
   path: '/concierge',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FaqsRoute = FaqsRouteImport.update({
   id: '/faqs',
   path: '/faqs',
@@ -42,6 +50,16 @@ const FaqsRoute = FaqsRouteImport.update({
 const HowItWorksRoute = HowItWorksRouteImport.update({
   id: '/how-it-works',
   path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocationsIndexRoute = LocationsIndexRouteImport.update({
@@ -69,8 +87,11 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/concierge': typeof ConciergeRoute
+  '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/locations/$location': typeof LocationsLocationRoute
   '/spaces/$slug': typeof SpacesSlugRoute
   '/locations/': typeof LocationsIndexRoute
@@ -80,8 +101,11 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/concierge': typeof ConciergeRoute
+  '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/locations/$location': typeof LocationsLocationRoute
   '/spaces/$slug': typeof SpacesSlugRoute
   '/locations': typeof LocationsIndexRoute
@@ -92,8 +116,11 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/concierge': typeof ConciergeRoute
+  '/contact': typeof ContactRoute
   '/faqs': typeof FaqsRoute
   '/how-it-works': typeof HowItWorksRoute
+  '/privacy': typeof PrivacyRoute
+  '/terms': typeof TermsRoute
   '/locations/$location': typeof LocationsLocationRoute
   '/spaces/$slug': typeof SpacesSlugRoute
   '/locations/': typeof LocationsIndexRoute
@@ -105,8 +132,11 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/concierge'
+    | '/contact'
     | '/faqs'
     | '/how-it-works'
+    | '/privacy'
+    | '/terms'
     | '/locations/$location'
     | '/spaces/$slug'
     | '/locations/'
@@ -116,8 +146,11 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/concierge'
+    | '/contact'
     | '/faqs'
     | '/how-it-works'
+    | '/privacy'
+    | '/terms'
     | '/locations/$location'
     | '/spaces/$slug'
     | '/locations'
@@ -127,8 +160,11 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/concierge'
+    | '/contact'
     | '/faqs'
     | '/how-it-works'
+    | '/privacy'
+    | '/terms'
     | '/locations/$location'
     | '/spaces/$slug'
     | '/locations/'
@@ -139,8 +175,11 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   ConciergeRoute: typeof ConciergeRoute
+  ContactRoute: typeof ContactRoute
   FaqsRoute: typeof FaqsRoute
   HowItWorksRoute: typeof HowItWorksRoute
+  PrivacyRoute: typeof PrivacyRoute
+  TermsRoute: typeof TermsRoute
   LocationsLocationRoute: typeof LocationsLocationRoute
   SpacesSlugRoute: typeof SpacesSlugRoute
   LocationsIndexRoute: typeof LocationsIndexRoute
@@ -170,6 +209,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConciergeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/faqs': {
       id: '/faqs'
       path: '/faqs'
@@ -182,6 +228,20 @@ declare module '@tanstack/react-router' {
       path: '/how-it-works'
       fullPath: '/how-it-works'
       preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/locations/': {
@@ -219,8 +279,11 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ConciergeRoute: ConciergeRoute,
+  ContactRoute: ContactRoute,
   FaqsRoute: FaqsRoute,
   HowItWorksRoute: HowItWorksRoute,
+  PrivacyRoute: PrivacyRoute,
+  TermsRoute: TermsRoute,
   LocationsLocationRoute: LocationsLocationRoute,
   SpacesSlugRoute: SpacesSlugRoute,
   LocationsIndexRoute: LocationsIndexRoute,
