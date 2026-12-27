@@ -1,3 +1,4 @@
+import { saveLead } from "@/lib/leads";
 import { useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
@@ -62,7 +63,17 @@ function ConciergePage() {
     ev.preventDefault();
     const found = validate(values);
     setErrors(found);
-    if (Object.keys(found).length === 0) setReady(true);
+    if (Object.keys(found).length === 0) {
+      setReady(true);
+      void saveLead({
+        kind: "concierge", name: values.name.trim(), phone: values.phone.trim(), email: values.email.trim() || null,
+        preferred_location: values.location || null,
+        check_in: values.checkIn, check_out: values.checkOut, guests: Number(values.guests),
+        bedrooms: values.bedrooms ? Number(values.bedrooms) : null,
+        budget: values.budget ? Math.round(Number(values.budget)) : null,
+        amenities, notes: values.notes.trim() || null,
+      });
+    }
   }
 
   const area = LOCATIONS.find((l) => l.slug === values.location);
@@ -140,7 +151,8 @@ function ConciergePage() {
                 <Textarea id="cn-notes" value={values.notes} onChange={set("notes")} rows={3} maxLength={600} />
               </Field>
 
-              <Button type="submit" variant="gold" size="xl" className="sm:col-span-2">Find My Space</Button>
+              <p className="text-xs text-muted-foreground sm:col-span-2">We save these details so our team can follow up.</p>
+<Button type="submit" variant="gold" size="xl" className="sm:col-span-2">Find My Space</Button>
               <p className="text-xs text-muted-foreground sm:col-span-2">
                 Sending a request does not reserve a space. We confirm availability first.
               </p>

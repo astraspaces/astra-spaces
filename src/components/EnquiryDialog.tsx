@@ -1,3 +1,4 @@
+import { saveLead } from "@/lib/leads";
 import { useState, type FormEvent, type ReactNode } from "react";
 
 import { Field } from "@/components/Field";
@@ -36,6 +37,7 @@ function validate(v: Values, p: Property): Errors {
   if (v.phone.replace(/\D/g, "").length < 10) e.phone = "Please enter a valid phone number.";
   if (v.email.trim() && !/^\S+@\S+\.\S+$/.test(v.email.trim())) e.email = "Please enter a valid email address.";
   if (!v.checkIn) e.checkIn = "Choose a check-in date.";
+  else if (v.checkIn < new Date().toLocaleDateString("en-CA")) e.checkIn = "Check-in cannot be in the past.";
   if (!v.checkOut) e.checkOut = "Choose a check-out date.";
   const nights = nightsBetween(v.checkIn, v.checkOut);
   if (v.checkIn && v.checkOut && nights === 0) e.checkOut = "Check-out must be after check-in.";
@@ -62,7 +64,14 @@ export function EnquiryDialog({ property, children }: { property: Property; chil
     ev.preventDefault();
     const found = validate(values, property);
     setErrors(found);
-    if (Object.keys(found).length === 0) setReady(true);
+    if (Object.keys(found).length === 0) {
+      setReady(true);
+      void saveLead({
+        kind: "property", name: values.name.trim(), phone: values.phone.trim(), email: values.email.trim() || null,
+        check_in: values.checkIn, check_out: values.checkOut, guests: Number(values.guests),
+        notes: [property.name, values.notes.trim()].filter(Boolean).join(": ").slice(0, 600),
+      });
+    }
   }
 
   const message = [
@@ -139,7 +148,8 @@ export function EnquiryDialog({ property, children }: { property: Property; chil
               </p>
             )}
 
-            <Button type="submit" variant="gold" size="xl" className="sm:col-span-2">
+            <p className="text-xs text-muted-foreground sm:col-span-2">We save these details so our team can follow up.</p>
+<Button type="submit" variant="gold" size="xl" className="sm:col-span-2">
               Review my request
             </Button>
             <p className="text-xs text-muted-foreground sm:col-span-2">

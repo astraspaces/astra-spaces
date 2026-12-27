@@ -16,7 +16,7 @@ function Page() {
       <section className="container-page py-16 md:py-24">
         <div className="mx-auto max-w-2xl space-y-4">
           <p>Our forms ask for details such as your name, phone number, email address, travel dates and requirements.</p>
-          <p>The forms prepare a WhatsApp message. We receive your details only if you send it.</p>
+          <p>When you submit a form, your details are saved so our team can follow up. You can also send them to us on WhatsApp.</p>
         </div>
       </section>
     </>

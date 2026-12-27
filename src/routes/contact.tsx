@@ -1,3 +1,4 @@
+import { saveLead } from "@/lib/leads";
 import { useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
@@ -33,7 +34,10 @@ function ContactPage() {
     if (values.phone.replace(/\D/g, "").length < 10) e.phone = "Please enter a valid phone number.";
     if (!values.message.trim()) e.message = "Please enter your message.";
     setErrors(e);
-    if (Object.keys(e).length === 0) setReady(true);
+    if (Object.keys(e).length === 0) {
+      setReady(true);
+      void saveLead({ kind: "contact", name: values.name.trim(), phone: values.phone.trim(), notes: values.message.trim().slice(0, 600) });
+    }
   }
 
   const text = `Hello Astra Spaces.\nName: ${values.name.trim()}\nPhone: ${values.phone.trim()}\nMessage: ${values.message.trim()}`;
@@ -77,7 +81,8 @@ function ContactPage() {
               <Field id="ct-message" label="Message" error={errors.message}>
                 <Textarea id="ct-message" value={values.message} onChange={set("message")} rows={5} maxLength={600} />
               </Field>
-              <Button type="submit" variant="gold" size="xl">Review my message</Button>
+              <p className="text-xs text-muted-foreground sm:col-span-2">We save these details so our team can follow up.</p>
+<Button type="submit" variant="gold" size="xl">Review my message</Button>
             </form>
           )}
         </div>
