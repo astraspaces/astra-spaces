@@ -28,6 +28,12 @@ export const Route = createFileRoute("/spaces/$slug")({
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
+        ...(p.image.startsWith("http")
+  ? [
+      { property: "og:image", content: p.image },
+      { name: "twitter:image", content: p.image },
+    ]
+  : []),
       ],
     };
   },
