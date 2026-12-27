@@ -1,3 +1,4 @@
+import { AdminShell } from "@/components/AdminShell";
 import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
@@ -131,11 +132,10 @@ function PropertiesPage() {
   const cur = editing && editing !== "new" ? editing : null;
 
   return (
-    <section className="container-page py-12 text-sm">
+    <AdminShell title="Properties">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">Properties ({rows.length})</h1>
+        <p className="text-muted-foreground">{rows.length} in total</p>
         <div className="flex items-center gap-4">
-          <Link to="/admin" className="underline">Enquiries</Link>
           <Button variant="gold" onClick={() => { setEditing("new"); setMessage(""); }}>Add property</Button>
         </div>
       </div>
@@ -144,7 +144,13 @@ function PropertiesPage() {
       <ul className="mt-6 grid gap-3">
         {rows.map((r) => (
           <li key={r.id} className="flex flex-wrap items-center justify-between gap-3 border border-border bg-card p-4">
-            <span className="font-semibold">{r.name} · {r.published ? "Published" : "Hidden"}</span>
+            <span className="flex items-center gap-4">
+              <img src={r.property_images[0] ? photoUrl(r.property_images[0].path) : "/placeholder.svg"} alt="" className="h-16 w-24 object-cover" />
+              <span>
+                <span className="block text-base font-semibold">{r.name}</span>
+                <span className={r.published ? "bg-gold px-2 text-xs" : "bg-secondary px-2 text-xs"}>{r.published ? "Published" : "Hidden"}</span>
+              </span>
+            </span>
             <span className="flex gap-2">
               <Button variant="outline" onClick={() => { setEditing(r); setMessage(""); }}>Edit</Button>
               <Button variant="outline" onClick={() => void togglePublish(r)}>{r.published ? "Unpublish" : "Publish"}</Button>
@@ -216,6 +222,6 @@ function PropertiesPage() {
           </form>
         </div>
       )}
-    </section>
+    </AdminShell>
   );
 }

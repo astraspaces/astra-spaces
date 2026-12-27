@@ -1,5 +1,6 @@
+import { AdminShell } from "@/components/AdminShell";
 import { useEffect, useState, type FormEvent } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -26,6 +27,7 @@ function AdminPage() {
   const [signedIn, setSignedIn] = useState(false);
   const [leads, setLeads] = useState<Lead[]>([]);
   const [message, setMessage] = useState("");
+  const [filter, setFilter] = useState("All");
 
   async function load() {
     if (!supabase) return setMessage("Supabase is not configured. Check your .env file.");
@@ -86,19 +88,31 @@ function AdminPage() {
   }
 
   return (
-    <section className="container-page py-12">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">Enquiries ({leads.length})</h1>
-        <div className="flex gap-3">
-          <Button asChild variant="gold"><Link to="/admin-properties">Properties</Link></Button>
-          <Button variant="outline" onClick={() => void load()}>Refresh</Button>
-          <Button variant="outline" onClick={() => void signOut()}>Sign out</Button>
-        </div>
+    <AdminShell title="Enquiries">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {([
+          ["All enquiries", leads.length],
+          ["New", leads.filter((l) => l.status === "New enquiry").length],
+          ["Awaiting payment", leads.filter((l) => l.status === "Awaiting payment").length],
+          ["Confirmed", leads.filter((l) => l.status === "Booking confirmed").length],
+        ] as const).map(([title, count]) => (
+          <div key={title} className="border border-border border-t-4 border-t-gold bg-card p-4">
+            <p className="text-xs text-muted-foreground">{title}</p>
+            <p className="mt-1 text-3xl font-semibold">{count}</p>
+          </div>
+        ))}
+      </div>
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <select aria-label="Filter by status" value={filter} onChange={(e) => setFilter(e.target.value)} className="h-10 rounded-md border border-input bg-card px-3 text-sm">
+          <option>All</option>
+          {STATUSES.map((s) => <option key={s}>{s}</option>)}
+        </select>
+        <Button variant="outline" onClick={() => void load()}>Refresh</Button>
       </div>
       {message && <p role="alert" className="mt-4 text-sm">{message}</p>}
 
       <ul className="mt-8 grid gap-4">
-        {leads.map((l) => (
+        {leads.filter((l) => filter === "All" || l.status === filter).map((l) => (
           <li key={l.id} className="border border-border bg-card p-4 text-sm">
             <div className="flex flex-wrap justify-between gap-3">
               <div>
@@ -135,6 +149,6 @@ function AdminPage() {
           </li>
         ))}
       </ul>
-    </section>
+    </AdminShell>
   );
 }

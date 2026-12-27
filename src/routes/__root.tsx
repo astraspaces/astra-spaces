@@ -1,3 +1,4 @@
+import { useRouterState } from "@tanstack/react-router";
 import { fetchListings, useListings } from "@/lib/catalog";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -132,18 +133,19 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   useListings(Route.useLoaderData());
+  const isAdmin = useRouterState({ select: (s) => s.location.pathname.startsWith("/admin") });
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <div className="flex min-h-screen flex-col">
-        <SiteHeader />
+        {!isAdmin && <SiteHeader />}
         <main className="flex-1">
           <Outlet />
         </main>
-        <SiteFooter />
+        {!isAdmin && <SiteFooter />}
       </div>
-      <WhatsAppFab />
+      {!isAdmin && <WhatsAppFab />}
       <Toaster />
     </QueryClientProvider>
   );
