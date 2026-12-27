@@ -24,6 +24,7 @@ export function AdminShell({ title, children }: { title: string; children: React
         <nav className="container-page flex gap-8" aria-label="Admin">
           <Link to="/admin" activeOptions={{ exact: true }} className={tab}>Enquiries</Link>
           <Link to="/admin-properties" className={tab}>Properties</Link>
+          <Link to="/admin-finance" className={tab}>Finance</Link>
         </nav>
       </header>
       <section className="container-page py-8">

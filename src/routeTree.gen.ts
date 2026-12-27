@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AdminFinanceRouteImport } from './routes/admin-finance'
 import { Route as AdminPropertiesRouteImport } from './routes/admin-properties'
 import { Route as ConciergeRouteImport } from './routes/concierge'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -37,6 +38,11 @@ const AboutRoute = AboutRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminFinanceRoute = AdminFinanceRouteImport.update({
+  id: '/admin-finance',
+  path: '/admin-finance',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminPropertiesRoute = AdminPropertiesRouteImport.update({
@@ -99,6 +105,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
+  '/admin-finance': typeof AdminFinanceRoute
   '/admin-properties': typeof AdminPropertiesRoute
   '/concierge': typeof ConciergeRoute
   '/contact': typeof ContactRoute
@@ -115,6 +122,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
+  '/admin-finance': typeof AdminFinanceRoute
   '/admin-properties': typeof AdminPropertiesRoute
   '/concierge': typeof ConciergeRoute
   '/contact': typeof ContactRoute
@@ -132,6 +140,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRoute
+  '/admin-finance': typeof AdminFinanceRoute
   '/admin-properties': typeof AdminPropertiesRoute
   '/concierge': typeof ConciergeRoute
   '/contact': typeof ContactRoute
@@ -150,6 +159,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/admin-finance'
     | '/admin-properties'
     | '/concierge'
     | '/contact'
@@ -166,6 +176,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/admin-finance'
     | '/admin-properties'
     | '/concierge'
     | '/contact'
@@ -182,6 +193,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/admin-finance'
     | '/admin-properties'
     | '/concierge'
     | '/contact'
@@ -199,6 +211,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRoute
+  AdminFinanceRoute: typeof AdminFinanceRoute
   AdminPropertiesRoute: typeof AdminPropertiesRoute
   ConciergeRoute: typeof ConciergeRoute
   ContactRoute: typeof ContactRoute
@@ -233,6 +246,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin-finance': {
+      id: '/admin-finance'
+      path: '/admin-finance'
+      fullPath: '/admin-finance'
+      preLoaderRoute: typeof AdminFinanceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin-properties': {
@@ -319,6 +339,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AdminRoute: AdminRoute,
+  AdminFinanceRoute: AdminFinanceRoute,
   AdminPropertiesRoute: AdminPropertiesRoute,
   ConciergeRoute: ConciergeRoute,
   ContactRoute: ContactRoute,
