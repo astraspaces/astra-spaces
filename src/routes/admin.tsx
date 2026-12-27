@@ -134,16 +134,26 @@ function AdminPage() {
               </select>
             </div>
             <p className="mt-3 text-muted-foreground">
-              {[
-                l.kind,
-                new Date(l.created_at).toLocaleString("en-NG"),
-                l.preferred_location,
-                l.check_in && `${l.check_in} to ${l.check_out}`,
-                l.guests && `${l.guests} guests`,
-                l.bedrooms && `${l.bedrooms} bedrooms`,
-                l.budget && `₦${l.budget.toLocaleString("en-NG")}/night`,
-                l.amenities.join(", "),
-              ].filter(Boolean).join(" · ")}
+              <dl className="mt-3 grid gap-1">
+  {[
+    ["Type", l.kind],
+    ["Received", new Date(l.created_at).toLocaleString("en-NG")],
+    ["Location", l.preferred_location],
+    ["Check-in", l.check_in],
+    ["Check-out", l.check_out],
+    ["Guests", l.guests],
+    ["Bedrooms", l.bedrooms],
+    ["Budget per night", l.budget && `₦${l.budget.toLocaleString("en-NG")}`],
+    ["Amenities", l.amenities.join(", ")],
+  ]
+    .filter(([, value]) => value)
+    .map(([title, value]) => (
+      <div key={String(title)} className="flex gap-2">
+        <dt className="text-muted-foreground">{title}:</dt>
+        <dd>{value}</dd>
+      </div>
+    ))}
+</dl>
             </p>
             {l.notes && <p className="mt-2">{l.notes}</p>}
           </li>
