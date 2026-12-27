@@ -19,6 +19,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqsRouteImport } from './routes/faqs'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as LocationsIndexRouteImport } from './routes/locations.index'
 import { Route as LocationsLocationRouteImport } from './routes/locations.$location'
@@ -75,6 +76,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -112,6 +118,7 @@ export interface FileRoutesByFullPath {
   '/faqs': typeof FaqsRoute
   '/how-it-works': typeof HowItWorksRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/locations/$location': typeof LocationsLocationRoute
   '/spaces/$slug': typeof SpacesSlugRoute
@@ -129,6 +136,7 @@ export interface FileRoutesByTo {
   '/faqs': typeof FaqsRoute
   '/how-it-works': typeof HowItWorksRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/locations/$location': typeof LocationsLocationRoute
   '/spaces/$slug': typeof SpacesSlugRoute
@@ -147,6 +155,7 @@ export interface FileRoutesById {
   '/faqs': typeof FaqsRoute
   '/how-it-works': typeof HowItWorksRoute
   '/privacy': typeof PrivacyRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/locations/$location': typeof LocationsLocationRoute
   '/spaces/$slug': typeof SpacesSlugRoute
@@ -166,6 +175,7 @@ export interface FileRouteTypes {
     | '/faqs'
     | '/how-it-works'
     | '/privacy'
+    | '/sitemap.xml'
     | '/terms'
     | '/locations/$location'
     | '/spaces/$slug'
@@ -183,6 +193,7 @@ export interface FileRouteTypes {
     | '/faqs'
     | '/how-it-works'
     | '/privacy'
+    | '/sitemap.xml'
     | '/terms'
     | '/locations/$location'
     | '/spaces/$slug'
@@ -200,6 +211,7 @@ export interface FileRouteTypes {
     | '/faqs'
     | '/how-it-works'
     | '/privacy'
+    | '/sitemap.xml'
     | '/terms'
     | '/locations/$location'
     | '/spaces/$slug'
@@ -218,6 +230,7 @@ export interface RootRouteChildren {
   FaqsRoute: typeof FaqsRoute
   HowItWorksRoute: typeof HowItWorksRoute
   PrivacyRoute: typeof PrivacyRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   LocationsLocationRoute: typeof LocationsLocationRoute
   SpacesSlugRoute: typeof SpacesSlugRoute
@@ -297,6 +310,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -346,6 +366,7 @@ const rootRouteChildren: RootRouteChildren = {
   FaqsRoute: FaqsRoute,
   HowItWorksRoute: HowItWorksRoute,
   PrivacyRoute: PrivacyRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   LocationsLocationRoute: LocationsLocationRoute,
   SpacesSlugRoute: SpacesSlugRoute,

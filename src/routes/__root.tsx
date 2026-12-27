@@ -1,3 +1,4 @@
+import "@/lib/analytics";
 import { useRouterState } from "@tanstack/react-router";
 import { fetchListings, useListings } from "@/lib/catalog";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
