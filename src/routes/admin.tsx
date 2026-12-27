@@ -1,0 +1,139 @@
+import { useEffect, useState, type FormEvent } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { supabase } from "@/lib/leads";
+
+const STATUSES = [
+  "New enquiry", "Contacted", "Qualified", "Options sent", "Availability checking",
+  "Quotation sent", "Awaiting payment", "Booking confirmed", "Completed", "Lost", "Cancelled",
+];
+
+type Lead = {
+  id: string; created_at: string; kind: string; status: string; name: string; phone: string;
+  email: string | null; preferred_location: string | null; check_in: string | null;
+  check_out: string | null; guests: number | null; bedrooms: number | null;
+  budget: number | null; amenities: string[]; notes: string | null;
+};
+
+export const Route = createFileRoute("/admin")({
+  head: () => ({ meta: [{ title: "Admin | Astra Spaces" }, { name: "robots", content: "noindex" }] }),
+  component: AdminPage,
+});
+
+function AdminPage() {
+  const [signedIn, setSignedIn] = useState(false);
+  const [leads, setLeads] = useState<Lead[]>([]);
+  const [message, setMessage] = useState("");
+
+  async function load() {
+    if (!supabase) return setMessage("Supabase is not configured. Check your .env file.");
+    const { data: session } = await supabase.auth.getSession();
+    if (!session.session) return setSignedIn(false);
+    const { data: isAdmin } = await supabase.rpc("is_admin");
+    if (!isAdmin) {
+      await supabase.auth.signOut();
+      return setMessage("This account is not an admin.");
+    }
+    setSignedIn(true);
+    const { data, error } = await supabase.from("leads").select("*").order("created_at", { ascending: false });
+    setMessage(error ? error.message : "");
+    setLeads((data as Lead[]) ?? []);
+  }
+
+  useEffect(() => {
+    void load();
+  }, []);
+
+  async function signIn(ev: FormEvent<HTMLFormElement>) {
+    ev.preventDefault();
+    if (!supabase) return;
+    const form = new FormData(ev.currentTarget);
+    const { error } = await supabase.auth.signInWithPassword({
+      email: String(form.get("email")),
+      password: String(form.get("password")),
+    });
+    if (error) return setMessage(error.message);
+    await load();
+  }
+
+  async function signOut() {
+    await supabase?.auth.signOut();
+    setSignedIn(false);
+    setLeads([]);
+  }
+
+  async function setStatus(id: string, status: string) {
+    if (!supabase) return;
+    const { error } = await supabase.from("leads").update({ status }).eq("id", id);
+    if (error) return setMessage(error.message);
+    setLeads((prev) => prev.map((l) => (l.id === id ? { ...l, status } : l)));
+  }
+
+  if (!signedIn) {
+    return (
+      <section className="container-page py-20">
+        <form onSubmit={signIn} className="mx-auto grid max-w-sm gap-4">
+          <h1 className="text-2xl font-semibold">Admin sign in</h1>
+          <Input name="email" type="email" placeholder="Email" aria-label="Email" required />
+          <Input name="password" type="password" placeholder="Password" aria-label="Password" required />
+          <Button type="submit" variant="gold">Sign in</Button>
+          {message && <p role="alert" className="text-sm">{message}</p>}
+        </form>
+      </section>
+    );
+  }
+
+  return (
+    <section className="container-page py-12">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-semibold">Enquiries ({leads.length})</h1>
+        <div className="flex gap-3">
+          <Button variant="outline" onClick={() => void load()}>Refresh</Button>
+          <Button variant="outline" onClick={() => void signOut()}>Sign out</Button>
+        </div>
+      </div>
+      {message && <p role="alert" className="mt-4 text-sm">{message}</p>}
+
+      <ul className="mt-8 grid gap-4">
+        {leads.map((l) => (
+          <li key={l.id} className="border border-border bg-card p-4 text-sm">
+            <div className="flex flex-wrap justify-between gap-3">
+              <div>
+                <p className="font-semibold">{l.name}</p>
+                <a href={`https://wa.me/${l.phone.replace(/\D/g, "").replace(/^0/, "234")}`} target="_blank" rel="noreferrer" className="underline">
+                  {l.phone}
+                </a>
+                {l.email && <p>{l.email}</p>}
+              </div>
+              <select
+                aria-label={`Status for ${l.name}`}
+                value={l.status}
+                onChange={(e) => void setStatus(l.id, e.target.value)}
+                className="h-10 rounded-md border border-input bg-background px-3"
+              >
+                {STATUSES.map((s) => (
+                  <option key={s}>{s}</option>
+                ))}
+              </select>
+            </div>
+            <p className="mt-3 text-muted-foreground">
+              {[
+                l.kind,
+                new Date(l.created_at).toLocaleString("en-NG"),
+                l.preferred_location,
+                l.check_in && `${l.check_in} to ${l.check_out}`,
+                l.guests && `${l.guests} guests`,
+                l.bedrooms && `${l.bedrooms} bedrooms`,
+                l.budget && `₦${l.budget.toLocaleString("en-NG")}/night`,
+                l.amenities.join(", "),
+              ].filter(Boolean).join(" · ")}
+            </p>
+            {l.notes && <p className="mt-2">{l.notes}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
