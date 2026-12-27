@@ -10,6 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ConciergeRouteImport } from './routes/concierge'
+import { Route as FaqsRouteImport } from './routes/faqs'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as LocationsIndexRouteImport } from './routes/locations.index'
 import { Route as LocationsLocationRouteImport } from './routes/locations.$location'
 import { Route as SpacesIndexRouteImport } from './routes/spaces.index'
@@ -18,6 +22,26 @@ import { Route as SpacesSlugRouteImport } from './routes/spaces.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConciergeRoute = ConciergeRouteImport.update({
+  id: '/concierge',
+  path: '/concierge',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqsRoute = FaqsRouteImport.update({
+  id: '/faqs',
+  path: '/faqs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocationsIndexRoute = LocationsIndexRouteImport.update({
@@ -43,6 +67,10 @@ const SpacesSlugRoute = SpacesSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/concierge': typeof ConciergeRoute
+  '/faqs': typeof FaqsRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/locations/$location': typeof LocationsLocationRoute
   '/spaces/$slug': typeof SpacesSlugRoute
   '/locations/': typeof LocationsIndexRoute
@@ -50,6 +78,10 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/concierge': typeof ConciergeRoute
+  '/faqs': typeof FaqsRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/locations/$location': typeof LocationsLocationRoute
   '/spaces/$slug': typeof SpacesSlugRoute
   '/locations': typeof LocationsIndexRoute
@@ -58,6 +90,10 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/concierge': typeof ConciergeRoute
+  '/faqs': typeof FaqsRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/locations/$location': typeof LocationsLocationRoute
   '/spaces/$slug': typeof SpacesSlugRoute
   '/locations/': typeof LocationsIndexRoute
@@ -66,12 +102,33 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/locations/$location' | '/spaces/$slug' | '/locations/' | '/spaces/'
+    | '/'
+    | '/about'
+    | '/concierge'
+    | '/faqs'
+    | '/how-it-works'
+    | '/locations/$location'
+    | '/spaces/$slug'
+    | '/locations/'
+    | '/spaces/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/locations/$location' | '/spaces/$slug' | '/locations' | '/spaces'
+  to:
+    | '/'
+    | '/about'
+    | '/concierge'
+    | '/faqs'
+    | '/how-it-works'
+    | '/locations/$location'
+    | '/spaces/$slug'
+    | '/locations'
+    | '/spaces'
   id:
     | '__root__'
     | '/'
+    | '/about'
+    | '/concierge'
+    | '/faqs'
+    | '/how-it-works'
     | '/locations/$location'
     | '/spaces/$slug'
     | '/locations/'
@@ -80,6 +137,10 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ConciergeRoute: typeof ConciergeRoute
+  FaqsRoute: typeof FaqsRoute
+  HowItWorksRoute: typeof HowItWorksRoute
   LocationsLocationRoute: typeof LocationsLocationRoute
   SpacesSlugRoute: typeof SpacesSlugRoute
   LocationsIndexRoute: typeof LocationsIndexRoute
@@ -93,6 +154,34 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/concierge': {
+      id: '/concierge'
+      path: '/concierge'
+      fullPath: '/concierge'
+      preLoaderRoute: typeof ConciergeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faqs': {
+      id: '/faqs'
+      path: '/faqs'
+      fullPath: '/faqs'
+      preLoaderRoute: typeof FaqsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/locations/': {
@@ -128,6 +217,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ConciergeRoute: ConciergeRoute,
+  FaqsRoute: FaqsRoute,
+  HowItWorksRoute: HowItWorksRoute,
   LocationsLocationRoute: LocationsLocationRoute,
   SpacesSlugRoute: SpacesSlugRoute,
   LocationsIndexRoute: LocationsIndexRoute,

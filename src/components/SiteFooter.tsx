@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 
 import { Logo } from "@/components/Logo";
 import { LOCATIONS } from "@/data/locations";
-import { SITE, whatsappLink } from "@/lib/site";
+import { IS_PLACEHOLDER_INSTAGRAM, IS_PLACEHOLDER_TIKTOK, SITE, whatsappLink } from "@/lib/site";
 
 const linkClass = "text-sm text-deep-foreground/70 transition-colors hover:text-gold";
 
@@ -52,8 +52,16 @@ export function SiteFooter() {
                 WhatsApp · {SITE.whatsappDisplay}
               </a>
             </li>
-            <li><a href={SITE.instagramUrl} target="_blank" rel="noreferrer" className={linkClass}>Instagram</a></li>
-            <li><a href={SITE.tiktokUrl} target="_blank" rel="noreferrer" className={linkClass}>TikTok</a></li>
+            {!IS_PLACEHOLDER_INSTAGRAM && (
+              <li>
+                <a href={SITE.instagramUrl} target="_blank" rel="noreferrer" className={linkClass}>Instagram</a>
+              </li>
+            )}
+            {!IS_PLACEHOLDER_TIKTOK && (
+              <li>
+                <a href={SITE.tiktokUrl} target="_blank" rel="noreferrer" className={linkClass}>TikTok</a>
+              </li>
+            )}
           </ul>
         </div>
       </div>
