@@ -1,3 +1,4 @@
+import { EnableNotifications } from "@/components/EnableNotifications";
 import { AdminShell } from "@/components/AdminShell";
 import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
@@ -109,6 +110,7 @@ function AdminPage() {
           {STATUSES.map((s) => <option key={s}>{s}</option>)}
         </select>
         <Button variant="outline" onClick={() => void load()}>Refresh</Button>
+        <EnableNotifications />
       </div>
       {message && <p role="alert" className="mt-4 text-sm">{message}</p>}
 
