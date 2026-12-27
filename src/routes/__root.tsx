@@ -1,3 +1,4 @@
+import { fetchListings, useListings } from "@/lib/catalog";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -107,6 +108,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
   }),
   shellComponent: RootShell,
+  beforeLoad: async () => ({ listings: await fetchListings() }),
+  loader: ({ context }) => context.listings,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
@@ -128,6 +131,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useListings(Route.useLoaderData());
 
   return (
     <QueryClientProvider client={queryClient}>

@@ -1,0 +1,6 @@
+Project: Astra Spaces, a short-let booking website in Lagos.
+Stack: TanStack Start, React, TypeScript, Tailwind, Bun. Supabase comes next.
+Tagline: Your Space, Your Comfort.
+An enquiry is never a confirmed booking.
+Never commit .env files or secret keys.
+Run "bun run test" and "bun run build" after changes.
